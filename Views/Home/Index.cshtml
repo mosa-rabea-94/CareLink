@@ -1,8 +1,341 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Dashboard";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://docs.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container-xxl flex-grow-1 container-p-y">
+
+    <!-- Hero Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm mb-4"
+                style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h1 class="display-4 fw-bold mb-3 text-white">Welcome to CareLink</h1>
+                            <p class="lead mb-4 text-white opacity-90">Your comprehensive healthcare customer
+                                relationship management system
+                            </p>
+                            <p class="mb-4 text-white opacity-75">Manage customers, organize healthcare categories, and
+                                build meaningful
+                                relationships all in one place.</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a asp-controller="Customers" asp-action="Create"
+                                    class="btn btn-light btn-lg shadow-sm">
+                                    <i class="bx bx-plus me-2"></i>Add New Customer
+                                </a>
+                                <a asp-controller="Categories" asp-action="Index" class="btn btn-outline-light btn-lg">
+                                    <i class="bx bx-category me-2"></i>Browse Categories
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-4 text-center d-none d-lg-block">
+                            <i class="bx bx-health display-1 text-white" style="font-size: 8rem; opacity: 0.2;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="row mb-4">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1 fw-semibold">Total Customers</h6>
+                            <h2 class="mb-0 fw-bold" style="color: #667eea;">@ViewBag.TotalCustomers</h2>
+                            <small class="text-success"><i class="bx bx-trending-up"></i> Active</small>
+                        </div>
+                        <div class="avatar">
+                            <span class="avatar-initial rounded-3"
+                                style="background-color: rgba(102, 126, 234, 0.1); color: #667eea;">
+                                <i class="bx bx-user fs-3"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a asp-controller="Customers" asp-action="Index" class="text-decoration-none fw-semibold"
+                        style="color: #667eea;">
+                        View All <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1 fw-semibold">Healthcare Categories</h6>
+                            <h2 class="mb-0 fw-bold" style="color: #06b6d4;">@ViewBag.TotalCategories</h2>
+                            <small class="text-muted">Available services</small>
+                        </div>
+                        <div class="avatar">
+                            <span class="avatar-initial rounded-3"
+                                style="background-color: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                                <i class="bx bx-category fs-3"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a asp-controller="Categories" asp-action="Index" class="text-decoration-none fw-semibold"
+                        style="color: #06b6d4;">
+                        Manage <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1 fw-semibold">Active Relationships</h6>
+                            <h2 class="mb-0 fw-bold" style="color: #10b981;">@ViewBag.TotalLinks</h2>
+                            <small class="text-success">Customer connections</small>
+                        </div>
+                        <div class="avatar">
+                            <span class="avatar-initial rounded-3"
+                                style="background-color: rgba(16, 185, 129, 0.1); color: #10b981;">
+                                <i class="bx bx-link fs-3"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a asp-controller="CustomerCategoryLinks" asp-action="Index"
+                        class="text-decoration-none fw-semibold" style="color: #10b981;">
+                        View Links <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="text-muted mb-1 fw-semibold">Quick Actions</h6>
+                            <h2 class="mb-0 fw-bold"><i class="bx bx-bolt" style="color: #f59e0b;"></i></h2>
+                            <small class="text-muted">Get started</small>
+                        </div>
+                        <div class="avatar">
+                            <span class="avatar-initial rounded-3"
+                                style="background-color: rgba(245, 158, 11, 0.1); color: #f59e0b;">
+                                <i class="bx bx-rocket fs-3"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-transparent border-0">
+                    <a asp-controller="CustomerCategoryLinks" asp-action="Create"
+                        class="text-decoration-none fw-semibold" style="color: #f59e0b;">
+                        Create Link <i class="bx bx-right-arrow-alt"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feature Cards -->
+    <div class="row mb-4">
+        <div class="col-12 mb-4">
+            <h3 class="mb-3">What You Can Do with CareLink</h3>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 hover-shadow border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="avatar avatar-xl mb-3 mx-auto">
+                        <span class="avatar-initial rounded-circle"
+                            style="background-color: rgba(102, 126, 234, 0.1); color: #667eea;">
+                            <i class="bx bx-group display-5"></i>
+                        </span>
+                    </div>
+                    <h4 class="mb-3 fw-bold">Customer Management</h4>
+                    <p class="text-muted mb-4">
+                        Efficiently manage all your customers with detailed profiles including contact information,
+                        demographics, and customer types.
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Add new customers</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Track customer details</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Update information</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>View linked services</li>
+                    </ul>
+                    <a asp-controller="Customers" asp-action="Index" class="btn shadow-sm"
+                        style="background-color: #667eea; color: white;">
+                        <i class="bx bx-right-arrow-circle me-1"></i>Manage Customers
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 hover-shadow border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="avatar avatar-xl mb-3 mx-auto">
+                        <span class="avatar-initial rounded-circle"
+                            style="background-color: rgba(6, 182, 212, 0.1); color: #06b6d4;">
+                            <i class="bx bx-health display-5"></i>
+                        </span>
+                    </div>
+                    <h4 class="mb-3 fw-bold">Healthcare Categories</h4>
+                    <p class="text-muted mb-4">
+                        Organize healthcare services into categories including Healthcare, Wellness, Emergency, and
+                        Support services.
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Primary & Specialist Care</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Wellness & Fitness</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Emergency Services</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Home Care & Support</li>
+                    </ul>
+                    <a asp-controller="Categories" asp-action="Index" class="btn shadow-sm"
+                        style="background-color: #06b6d4; color: white;">
+                        <i class="bx bx-right-arrow-circle me-1"></i>Browse Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card h-100 hover-shadow border-0 shadow-sm">
+                <div class="card-body text-center p-4">
+                    <div class="avatar avatar-xl mb-3 mx-auto">
+                        <span class="avatar-initial rounded-circle"
+                            style="background-color: rgba(16, 185, 129, 0.1); color: #10b981;">
+                            <i class="bx bx-network-chart display-5"></i>
+                        </span>
+                    </div>
+                    <h4 class="mb-3 fw-bold">Relationship Building</h4>
+                    <p class="text-muted mb-4">
+                        Connect customers with relevant healthcare categories to build comprehensive care profiles and
+                        track service usage.
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Link multiple categories</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Prevent duplicates</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>Track relationships</li>
+                        <li class="mb-2"><i class="bx bx-check text-success me-2"></i>View connections</li>
+                    </ul>
+                    <a asp-controller="CustomerCategoryLinks" asp-action="Create" class="btn shadow-sm"
+                        style="background-color: #10b981; color: white;">
+                        <i class="bx bx-right-arrow-circle me-1"></i>Create Link
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h4 class="mb-2 fw-bold"><i class="bx bx-rocket me-2" style="color: #667eea;"></i>Ready to
+                                Get Started?</h4>
+                            <p class="text-muted mb-0">Begin managing your healthcare customer relationships efficiently
+                                with CareLink.</p>
+                        </div>
+                        <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                            <a asp-controller="Customers" asp-action="Create" class="btn shadow-sm me-2"
+                                style="background-color: #667eea; color: white;">
+                                <i class="bx bx-plus-circle me-1"></i>Add Customer
+                            </a>
+                            <a asp-controller="CustomerCategoryLinks" asp-action="Create" class="btn shadow-sm"
+                                style="background-color: #10b981; color: white;">
+                                <i class="bx bx-link me-1"></i>Create Link
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Cards -->
+    <div class="row">
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-transparent border-0 d-flex align-items-center pt-4">
+                    <i class="bx bx-info-circle me-2" style="color: #667eea; font-size: 1.5rem;"></i>
+                    <h5 class="mb-0 fw-bold">About CareLink</h5>
+                </div>
+                <div class="card-body">
+                    <p>CareLink is a comprehensive customer relationship management system designed specifically for
+                        healthcare service providers.</p>
+                    <p class="mb-0">Our platform helps you:</p>
+                    <ul class="mt-2">
+                        <li>Manage customer information efficiently</li>
+                        <li>Organize healthcare services by category</li>
+                        <li>Track customer-service relationships</li>
+                        <li>Maintain accurate records</li>
+                        <li>Improve customer care delivery</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 border-0 shadow-sm">
+                <div class="card-header bg-transparent border-0 d-flex align-items-center pt-4">
+                    <i class="bx bx-help-circle me-2" style="color: #06b6d4; font-size: 1.5rem;"></i>
+                    <h5 class="mb-0 fw-bold">Need Help?</h5>
+                </div>
+                <div class="card-body">
+                    <p>Getting started with CareLink is easy:</p>
+                    <div class="d-flex mb-3">
+                        <div class="badge rounded-circle me-3"
+                            style="width: 30px; height: 30px; line-height: 30px; background-color: rgba(102, 126, 234, 0.1); color: #667eea; font-weight: 600;">
+                            1</div>
+                        <div>
+                            <strong>Add Customers</strong>
+                            <p class="text-muted mb-0 small">Create customer profiles with their details</p>
+                        </div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <div class="badge rounded-circle me-3"
+                            style="width: 30px; height: 30px; line-height: 30px; background-color: rgba(102, 126, 234, 0.1); color: #667eea; font-weight: 600;">
+                            2</div>
+                        <div>
+                            <strong>Browse Categories</strong>
+                            <p class="text-muted mb-0 small">Explore available healthcare services</p>
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <div class="badge rounded-circle me-3"
+                            style="width: 30px; height: 30px; line-height: 30px; background-color: rgba(102, 126, 234, 0.1); color: #667eea; font-weight: 600;">
+                            3</div>
+                        <div>
+                            <strong>Create Links</strong>
+                            <p class="text-muted mb-0 small">Connect customers with relevant services</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
+
+<style>
+    .hover-shadow {
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .hover-shadow:hover {
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+        transform: translateY(-5px);
+    }
+</style>

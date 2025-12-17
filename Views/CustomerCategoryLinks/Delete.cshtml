@@ -1,0 +1,72 @@
+@model CareLink.ViewModels.CustomerCategoryLinks.LinkIndexViewModel
+
+@{
+    ViewData["Title"] = "Delete Link";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">CareLink / Customer-Category Links /</span> Remove Link
+    </h4>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header bg-danger">
+                    <h5 class="mb-0 text-white">
+                        <i class="bx bx-unlink me-2"></i>Confirm Link Removal
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <h6 class="alert-heading mb-1">Are you sure you want to remove this link?</h6>
+                        <p class="mb-0">This action cannot be undone. The customer will no longer be associated with
+                            this category.</p>
+                    </div>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <div class="card bg-label-primary">
+                                <div class="card-body">
+                                    <h6 class="card-title">Customer</h6>
+                                    <p class="mb-1"><strong>@Model.CustomerName</strong></p>
+                                    <span class="badge bg-primary">@Model.CustomerTypeName</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-label-info">
+                                <div class="card-body">
+                                    <h6 class="card-title">Category</h6>
+                                    <p class="mb-1"><strong>@Model.CategoryName</strong></p>
+                                    <span class="badge bg-info">@Model.CategoryTypeName</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Link Created On</dt>
+                        <dd class="col-sm-8">@Model.CreationDate.ToString("MMMM dd, yyyy - hh:mm tt")</dd>
+                    </dl>
+
+                    <form asp-action="Delete" method="post" class="mt-4">
+                        <input type="hidden" asp-for="Id" />
+                        <button type="submit" class="btn btn-danger me-2">
+                            <i class="bx bx-unlink me-1"></i> Remove Link
+                        </button>
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

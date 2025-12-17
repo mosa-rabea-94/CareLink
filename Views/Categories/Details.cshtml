@@ -1,0 +1,76 @@
+@model CareLink.ViewModels.Categories.CategoryDetailsViewModel
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">CareLink / Categories /</span> Details
+    </h4>
+
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Category Information</h5>
+                    <div>
+                        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-sm btn-primary me-2">
+                            <i class="bx bx-edit-alt me-1"></i> Edit
+                        </a>
+                        <a asp-action="Index" class="btn btn-sm btn-secondary">
+                            <i class="bx bx-arrow-back me-1"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Category Name</dt>
+                        <dd class="col-sm-8"><strong>@Model.Name</strong></dd>
+
+                        <dt class="col-sm-4">Category Type</dt>
+                        <dd class="col-sm-8"><span class="badge bg-label-primary">@Model.CategoryTypeName</span></dd>
+
+                        <dt class="col-sm-4">Total Customers</dt>
+                        <dd class="col-sm-8"><span class="badge bg-label-info">@Model.LinkedCustomers.Count</span></dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">Linked Customers (@Model.LinkedCustomers.Count)</h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.LinkedCustomers.Any())
+                    {
+                        <div class="list-group">
+                            @foreach (var customer in Model.LinkedCustomers.OrderBy(c => c.CustomerName))
+                            {
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <strong>@customer.CustomerName</strong>
+                                        <br />
+                                        <small class="text-muted">
+                                            <span class="badge bg-label-secondary">@customer.CustomerTypeName</span>
+                                            - Linked on @customer.LinkedDate.ToString("MMM dd, yyyy")
+                                        </small>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info mb-0">
+                            <i class="bx bx-info-circle me-2"></i>
+                            No customers linked to this category yet.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

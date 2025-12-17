@@ -1,0 +1,86 @@
+@model CareLink.ViewModels.CustomerCategoryLinks.LinkCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Customer-Category Link";
+}
+
+<div class="container-xxl flex-grow-1 container-p-y">
+    <h4 class="fw-bold py-3 mb-4">
+        <span class="text-muted fw-light">CareLink / Customer-Category Links /</span> Create New
+    </h4>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Link Customer to Categories</h5>
+                    <a asp-action="Index" class="btn btn-sm btn-secondary">
+                        <i class="bx bx-arrow-back me-1"></i> Back to List
+                    </a>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" method="post">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                        <div class="alert alert-info">
+                            <i class="bx bx-info-circle me-2"></i>
+                            <strong>Note:</strong> Select one customer and one or more categories to create the links.
+                            Duplicate links will be automatically skipped.
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CustomerId" class="form-label">Customer</label>
+                            <select asp-for="CustomerId" asp-items="Model.Customers" class="form-select">
+                                <option value="">-- Select Customer --</option>
+                            </select>
+                            <span asp-validation-for="CustomerId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CategoryIds" class="form-label">Categories (Hold Ctrl/Cmd to select
+                                multiple)</label>
+                            <select asp-for="CategoryIds" asp-items="Model.Categories" class="form-select" multiple
+                                size="10">
+                            </select>
+                            <span asp-validation-for="CategoryIds" class="text-danger"></span>
+                            <div class="form-text">
+                                <i class="bx bx-info-circle me-1"></i>
+                                Use Ctrl+Click (Cmd+Click on Mac) to select multiple categories
+                            </div>
+                        </div>
+
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary me-2">
+                                <i class="bx bx-link me-1"></i> Create Links
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-label-info">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        <i class="bx bx-help-circle me-2"></i>How to Use
+                    </h5>
+                    <ol class="mb-0">
+                        <li class="mb-2">Select a customer from the dropdown</li>
+                        <li class="mb-2">Hold <kbd>Ctrl</kbd> (Windows) or <kbd>Cmd</kbd> (Mac) and click to select
+                            multiple categories</li>
+                        <li class="mb-2">Click "Create Links" to save</li>
+                        <li class="mb-0">Duplicate links will be automatically skipped</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
